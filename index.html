@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى نجودي الصغنونه 🎓</title>
+    <style>
+        body { background-color: #e0f7fa; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Cairo', sans-serif; text-align: center; overflow: hidden; }
+        .box { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 85%; border: 3px solid #4dd0e1; position: relative; min-height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        h1 { color: #00838f; font-size: 20px; line-height: 1.6; }
+        .btns { display: flex; gap: 15px; margin-top: 20px; justify-content: center; width: 100%; }
+        button { padding: 12px 25px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; transition: 0.2s; font-weight: bold; }
+        #yesBtn { background-color: #00acc1; color: white; }
+        #noBtn { background-color: #fb8c00; color: white; position: relative; }
+        img { width: 180px; border-radius: 15px; margin-bottom: 15px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <img id="myImg" src="https://media.tenor.com/T09zC9A14xIAAAAi/study-hard-student.gif">
+        <h1 id="myText">أهلاً يا خريجة المستقبل! 🎓✨</h1>
+        <div class="btns">
+            <button id="yesBtn" onclick="next()">إيش في؟</button>
+            <button id="noBtn" class="hidden" onmouseover="moveNo()" onclick="moveNo()">ما بذاكر</button>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        const info = [
+            { t: "عارف إن الاختبارات ضاغطتك، بس حبيت أقول لك إنك قدها! 💪", i: "https://media.tenor.com/xT5p-H7A0-oAAAAi/ghibli-study.gif", b: "إن شاء الله" },
+            { t: "هانت.. ماباقي إلا القليل وتتخرجي بأعلى النسب ونفتخر فيك 😉", i: "https://media.tenor.com/8f6iU_rWf8UAAAAi/cap-graduation.gif", b: "يارب" },
+            { t: "بتروحي الحين تذاكري وتشدين حيلك ولا كيف؟ 👀", i: "https://media.tenor.com/7A2n2H8v8n8AAAAi/study-time.gif", b: "طبعاً بذاكر!", type: "choice" },
+            { t: "كفووو! روحي ذاكري وبالتوفيق.. وعقبال اشوفك باعلى المراتب باذن الله ! 🔥🎁", i: "https://media.tenor.com/vHqB7-XvD_oAAAAi/study-exam.gif", b: "وعد! ❤️", final: true }
+        ];
+
+        function next() {
+            if (step < info.length) {
+                document.getElementById('myText').innerText = info[step].t;
+                document.getElementById('myImg').src = info[step].i;
+                document.getElementById('yesBtn').innerText = info[step].b;
+
+                if (info[step].type === "choice") {
+                    document.getElementById('noBtn').classList.remove('hidden');
+                } else {
+                    document.getElementById('noBtn').classList.add('hidden');
+                }
+                
+                if (info[step].final) {
+                    document.getElementById('yesBtn').style.backgroundColor = "#4caf50";
+                }
+                
+                step++;
+            } else {
+                alert("بالتوفيق يا بطلة! ربي يسهل لك كل صعب ❤️");
+            }
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = "absolute";
+            noBtn.style.left = Math.random() * 70 + "vw";
+            noBtn.style.top = Math.random() * 70 + "vh";
+        }
+    </script>
+</body>
+</html>
